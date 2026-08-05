@@ -50,48 +50,48 @@ export const sidebarData: SidebarData = {
   ],
   navGroups: [
     {
-      title: 'General',
+      titleKey: 'sidebar.general',
       items: [
         {
-          title: 'Dashboard',
+          titleKey: 'sidebar.dashboard',
           url: '/',
           icon: LayoutDashboard,
         },
         {
-          title: 'Tasks',
+          titleKey: 'sidebar.tasks',
           url: '/tasks',
           icon: ListTodo,
         },
         {
-          title: 'Apps',
+          titleKey: 'sidebar.apps',
           url: '/apps',
           icon: Package,
         },
         {
-          title: 'Chats',
+          titleKey: 'sidebar.chats',
           url: '/chats',
           badge: '3',
           icon: MessagesSquare,
         },
         {
-          title: 'Users',
+          titleKey: 'sidebar.users',
           url: '/users',
           icon: Users,
         },
         {
-          title: 'Secured by Clerk',
+          titleKey: 'sidebar.securedByClerk',
           icon: ClerkLogo,
           items: [
             {
-              title: 'Sign In',
+              titleKey: 'sidebar.signIn',
               url: '/clerk/sign-in',
             },
             {
-              title: 'Sign Up',
+              titleKey: 'sidebar.signUp',
               url: '/clerk/sign-up',
             },
             {
-              title: 'User Management',
+              titleKey: 'sidebar.userManagement',
               url: '/clerk/user-management',
             },
           ],
@@ -99,60 +99,60 @@ export const sidebarData: SidebarData = {
       ],
     },
     {
-      title: 'Pages',
+      titleKey: 'sidebar.pages',
       items: [
         {
-          title: 'Auth',
+          titleKey: 'sidebar.auth',
           icon: ShieldCheck,
           items: [
             {
-              title: 'Sign In',
+              titleKey: 'sidebar.signIn',
               url: '/sign-in',
             },
             {
-              title: 'Sign In (2 Col)',
+              titleKey: 'sidebar.signIn2Col',
               url: '/sign-in-2',
             },
             {
-              title: 'Sign Up',
+              titleKey: 'sidebar.signUp',
               url: '/sign-up',
             },
             {
-              title: 'Forgot Password',
+              titleKey: 'sidebar.forgotPassword',
               url: '/forgot-password',
             },
             {
-              title: 'OTP',
+              titleKey: 'sidebar.otp',
               url: '/otp',
             },
           ],
         },
         {
-          title: 'Errors',
+          titleKey: 'sidebar.errors',
           icon: Bug,
           items: [
             {
-              title: 'Unauthorized',
+              titleKey: 'sidebar.unauthorized',
               url: '/errors/unauthorized',
               icon: Lock,
             },
             {
-              title: 'Forbidden',
+              titleKey: 'sidebar.forbidden',
               url: '/errors/forbidden',
               icon: UserX,
             },
             {
-              title: 'Not Found',
+              titleKey: 'sidebar.notFound',
               url: '/errors/not-found',
               icon: FileX,
             },
             {
-              title: 'Internal Server Error',
+              titleKey: 'sidebar.internalServerError',
               url: '/errors/internal-server-error',
               icon: ServerOff,
             },
             {
-              title: 'Maintenance Error',
+              titleKey: 'sidebar.maintenanceError',
               url: '/errors/maintenance-error',
               icon: Construction,
             },
@@ -161,41 +161,41 @@ export const sidebarData: SidebarData = {
       ],
     },
     {
-      title: 'Other',
+      titleKey: 'sidebar.other',
       items: [
         {
-          title: 'Settings',
+          titleKey: 'sidebar.settings',
           icon: Settings,
           items: [
             {
-              title: 'Profile',
+              titleKey: 'sidebar.profile',
               url: '/settings',
               icon: UserCog,
             },
             {
-              title: 'Account',
+              titleKey: 'sidebar.account',
               url: '/settings/account',
               icon: Wrench,
             },
             {
-              title: 'Appearance',
+              titleKey: 'sidebar.appearance',
               url: '/settings/appearance',
               icon: Palette,
             },
             {
-              title: 'Notifications',
+              titleKey: 'sidebar.notifications',
               url: '/settings/notifications',
               icon: Bell,
             },
             {
-              title: 'Display',
+              titleKey: 'sidebar.display',
               url: '/settings/display',
               icon: Monitor,
             },
           ],
         },
         {
-          title: 'Help Center',
+          titleKey: 'sidebar.helpCenter',
           url: '/help-center',
           icon: HelpCircle,
         },

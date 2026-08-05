@@ -2,8 +2,14 @@ import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { CaretSortIcon, CheckIcon } from '@radix-ui/react-icons'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useTranslation } from 'react-i18next'
 import { showSubmittedData } from '@/lib/show-submitted-data'
 import { cn } from '@/lib/utils'
+import { useLanguage } from '@/context/language-provider'
+import {
+  type SupportedLanguage,
+  SUPPORTED_LANGUAGES,
+} from '@/i18n'
 import { Button } from '@/components/ui/button'
 import {
   Command,
@@ -30,18 +36,6 @@ import {
 } from '@/components/ui/popover'
 import { DatePicker } from '@/components/date-picker'
 
-const languages = [
-  { label: 'English', value: 'en' },
-  { label: 'French', value: 'fr' },
-  { label: 'German', value: 'de' },
-  { label: 'Spanish', value: 'es' },
-  { label: 'Portuguese', value: 'pt' },
-  { label: 'Russian', value: 'ru' },
-  { label: 'Japanese', value: 'ja' },
-  { label: 'Korean', value: 'ko' },
-  { label: 'Chinese', value: 'zh' },
-] as const
-
 const accountFormSchema = z.object({
   name: z
     .string()
@@ -60,12 +54,19 @@ const defaultValues: Partial<AccountFormValues> = {
 }
 
 export function AccountForm() {
+  const { t } = useTranslation()
+  const { language, setLanguage } = useLanguage()
+
   const form = useForm<AccountFormValues>({
     resolver: zodResolver(accountFormSchema),
-    defaultValues,
+    defaultValues: {
+      ...defaultValues,
+      language,
+    },
   })
 
   function onSubmit(data: AccountFormValues) {
+    setLanguage(data.language as SupportedLanguage)
     showSubmittedData(data)
   }
 
@@ -77,13 +78,12 @@ export function AccountForm() {
           name='name'
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Name</FormLabel>
+              <FormLabel>{t('settings.account.name')}</FormLabel>
               <FormControl>
-                <Input placeholder='Your name' {...field} />
+                <Input placeholder={t('settings.account.namePlaceholder')} {...field} />
               </FormControl>
               <FormDescription>
-                This is the name that will be displayed on your profile and in
-                emails.
+                {t('settings.account.nameDesc')}
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -94,10 +94,10 @@ export function AccountForm() {
           name='dob'
           render={({ field }) => (
             <FormItem className='flex flex-col'>
-              <FormLabel>Date of birth</FormLabel>
+              <FormLabel>{t('settings.account.dob')}</FormLabel>
               <DatePicker selected={field.value} onSelect={field.onChange} />
               <FormDescription>
-                Your date of birth is used to calculate your age.
+                {t('settings.account.dobDesc')}
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -108,7 +108,7 @@ export function AccountForm() {
           name='language'
           render={({ field }) => (
             <FormItem className='flex flex-col'>
-              <FormLabel>Language</FormLabel>
+              <FormLabel>{t('settings.account.language')}</FormLabel>
               <Popover>
                 <PopoverTrigger asChild>
                   <FormControl>
@@ -121,37 +121,37 @@ export function AccountForm() {
                       )}
                     >
                       {field.value
-                        ? languages.find(
-                            (language) => language.value === field.value
-                          )?.label
-                        : 'Select language'}
+                        ? (SUPPORTED_LANGUAGES.find(
+                            (lang) => lang.value === field.value
+                          )?.label ?? t('settings.account.languagePlaceholder'))
+                        : t('settings.account.languagePlaceholder')}
                       <CaretSortIcon className='ms-2 h-4 w-4 shrink-0 opacity-50' />
                     </Button>
                   </FormControl>
                 </PopoverTrigger>
                 <PopoverContent className='w-50 p-0'>
                   <Command>
-                    <CommandInput placeholder='Search language...' />
-                    <CommandEmpty>No language found.</CommandEmpty>
+                    <CommandInput placeholder={t('settings.account.searchLanguage')} />
+                    <CommandEmpty>{t('settings.account.noLanguage')}</CommandEmpty>
                     <CommandGroup>
                       <CommandList>
-                        {languages.map((language) => (
+                        {SUPPORTED_LANGUAGES.map((lang) => (
                           <CommandItem
-                            value={language.label}
-                            key={language.value}
+                            value={lang.label}
+                            key={lang.value}
                             onSelect={() => {
-                              form.setValue('language', language.value)
+                              form.setValue('language', lang.value)
                             }}
                           >
                             <CheckIcon
                               className={cn(
                                 'size-4',
-                                language.value === field.value
+                                lang.value === field.value
                                   ? 'opacity-100'
                                   : 'opacity-0'
                               )}
                             />
-                            {language.label}
+                            {lang.label}
                           </CommandItem>
                         ))}
                       </CommandList>
@@ -160,13 +160,13 @@ export function AccountForm() {
                 </PopoverContent>
               </Popover>
               <FormDescription>
-                This is the language that will be used in the dashboard.
+                {t('settings.account.languageDesc')}
               </FormDescription>
               <FormMessage />
             </FormItem>
           )}
         />
-        <Button type='submit'>Update account</Button>
+        <Button type='submit'>{t('settings.account.submit')}</Button>
       </form>
     </Form>
   )
